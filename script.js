@@ -1,6 +1,6 @@
 const copy = {
   ru: {
-    select: "Выберите язык", navGame: "Игра", navPlatforms: "Площадки",
+    navGame: "Игра", navPlatforms: "Площадки",
     platforms: "Площадки", platformsLead: "Игры VSG на ваших любимых площадках",
     gameLabel: "Недавняя игра", gameTitle: "Обби: Укради Яйца Пингвинов", gameTag: "Обби · Приключения · Коллекционирование",
     gameText: "Подкрадись к гнезду, забери яйцо пингвина и успей вернуться в безопасную зону, пока тебя не поймала охрана. Исследуй лес, пустыню, Северный полюс и Галактику в поисках редких яиц.",
@@ -10,7 +10,7 @@ const copy = {
     aiNote: "*сгенерировано с помощью ИИ"
   },
   en: {
-    select: "Choose language", navGame: "Game", navPlatforms: "Platforms",
+    navGame: "Game", navPlatforms: "Platforms",
     platforms: "Platforms", platformsLead: "Find VSG games on your favourite platforms",
     gameLabel: "Recent release", gameTitle: "Obby: Steal Penguin Eggs", gameTag: "Obby · Adventure · Collecting",
     gameText: "Sneak up to a nest, grab a penguin egg and reach the safe zone before the guard catches you. Search the forest, desert, North Pole and Galaxy for rare eggs.",
@@ -21,9 +21,8 @@ const copy = {
   }
 };
 
-const gate = document.querySelector("#language-gate");
-
-function setLanguage(language, closeGate) {
+function setLanguage(language) {
+  if (!Object.hasOwn(copy, language)) return;
   const words = copy[language];
   document.documentElement.lang = language;
   document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -31,14 +30,20 @@ function setLanguage(language, closeGate) {
   });
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.classList.toggle("active", button.dataset.language === language);
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
   });
-  localStorage.setItem("vsg-language", language);
-  if (closeGate) gate.classList.add("is-hidden");
+  try {
+    localStorage.setItem("vsg-language", language);
+  } catch {}
 }
 
 document.querySelectorAll("[data-language]").forEach((button) => {
-  button.addEventListener("click", () => setLanguage(button.dataset.language, true));
+  button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
-const storedLanguage = localStorage.getItem("vsg-language");
-if (storedLanguage === "ru" || storedLanguage === "en") setLanguage(storedLanguage, true);
+let initialLanguage = navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en";
+try {
+  const storedLanguage = localStorage.getItem("vsg-language");
+  if (storedLanguage === "ru" || storedLanguage === "en") initialLanguage = storedLanguage;
+} catch {}
+setLanguage(initialLanguage);

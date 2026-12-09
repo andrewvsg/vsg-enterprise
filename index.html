@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090a0b" />
+    <meta name="theme-color" content="#111512" />
     <meta name="description" content="VSG Enterprise (Very Serious Games) - independent game studio. Play Obby: Steal Penguin Eggs on PlayGama." />
     <meta name="keywords" content="VSG, VSG Enterprise, Very Serious Games, игровая студия, game studio, Obby: Steal Penguin Eggs, Обби: Укради Яйца Пингвинов, обби, obby, пингвины, penguins, приключения, adventure games, PlayGama, PlayHop, Яндекс Игры, RuStore" />
     <meta name="robots" content="index, follow" />
@@ -17,7 +17,7 @@
     <title>VSG Enterprise | Game Studio</title>
     <link rel="icon" type="image/png" sizes="256x256" href="assets/vsg-favicon.png?v=2" />
     <link rel="apple-touch-icon" href="assets/vsg-icon.png?v=1" />
-    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="styles.css?v=20261210-design" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -44,20 +44,6 @@
     </script>
   </head>
   <body>
-    <div class="language-gate" id="language-gate" aria-label="Language selection">
-      <div class="gate-grid" aria-hidden="true"></div>
-      <div class="gate-content">
-        <p class="signal">VSG // ENTERPRISE</p>
-        <h1 data-i18n="select">Выберите язык</h1>
-        <div class="language-actions">
-          <button type="button" data-language="ru">RU</button>
-          <button type="button" data-language="en">EN</button>
-        </div>
-      </div>
-    </div>
-
-    <canvas class="matrix-rain" id="matrix-rain" aria-hidden="true"></canvas>
-
     <main class="site-shell" id="top">
       <header class="site-header">
         <a class="brand" href="#top" aria-label="VSG Enterprise home">
@@ -68,27 +54,14 @@
           <a href="#platforms" data-i18n="navPlatforms">Площадки</a>
         </nav>
         <div class="language-switch" aria-label="Language">
-          <button type="button" data-language="ru">RU</button><span>/</span><button type="button" data-language="en">EN</button>
+          <button type="button" data-language="ru" aria-pressed="true">RU</button><button type="button" data-language="en" aria-pressed="false">EN</button>
         </div>
       </header>
-
-      <section class="platform-section" id="platforms">
-        <div class="section-heading">
-          <p class="signal" data-i18n="platforms">Площадки</p>
-          <h2 data-i18n="platformsLead">Игры VSG на ваших любимых площадках</h2>
-        </div>
-        <div class="platform-grid">
-          <a class="platform-link" href="https://yandex.ru/games/developer/50852" target="_blank" rel="noreferrer"><img class="platform-icon" src="assets/platforms/yandex-games.png" alt="" width="36" height="36" /><span>Yandex Games</span><span class="external" aria-hidden="true">↗</span></a>
-          <a class="platform-link" href="https://playhop.com/ru/developer/50852" target="_blank" rel="noreferrer"><img class="platform-icon" src="assets/platforms/playhop.png" alt="" width="36" height="36" /><span>PlayHop</span><span class="external" aria-hidden="true">↗</span></a>
-          <a class="platform-link" href="https://playgama.com/developer/5964" target="_blank" rel="noreferrer"><img class="platform-icon" src="assets/platforms/playgama.png" alt="" width="36" height="36" /><span>PlayGama</span><span class="external" aria-hidden="true">↗</span></a>
-          <a class="platform-link" href="https://www.rustore.ru/catalog/developer/1oekn4" target="_blank" rel="noreferrer"><img class="platform-icon" src="assets/platforms/rustore.png" alt="" width="36" height="36" /><span>RuStore</span><span class="external" aria-hidden="true">↗</span></a>
-        </div>
-      </section>
 
       <section class="game-section" id="game">
         <div class="section-heading game-heading">
           <p class="signal" data-i18n="gameLabel">Недавняя игра</p>
-          <h2 data-i18n="gameTitle">Обби: Укради Яйца Пингвинов</h2>
+          <h1 data-i18n="gameTitle">Обби: Укради Яйца Пингвинов</h1>
           <p class="game-tag" data-i18n="gameTag">Обби · Приключения · Коллекционирование</p>
         </div>
         <div class="game-layout">
@@ -106,9 +79,21 @@
         </div>
       </section>
 
+      <section class="platform-section" id="platforms">
+        <div class="section-heading">
+          <p class="signal" data-i18n="platforms">Площадки</p>
+          <h2 data-i18n="platformsLead">Игры VSG на ваших любимых площадках</h2>
+        </div>
+        <div class="platform-grid">
+          <a class="platform-link" href="https://yandex.ru/games/developer/50852" target="_blank" rel="noreferrer"><img class="platform-icon" src="assets/platforms/yandex-games.png" alt="" width="36" height="36" /><span>Yandex Games</span></a>
+          <a class="platform-link" href="https://playhop.com/ru/developer/50852" target="_blank" rel="noreferrer"><img class="platform-icon" src="assets/platforms/playhop.png" alt="" width="36" height="36" /><span>PlayHop</span></a>
+          <a class="platform-link" href="https://playgama.com/developer/5964" target="_blank" rel="noreferrer"><img class="platform-icon" src="assets/platforms/playgama.png" alt="" width="36" height="36" /><span>PlayGama</span></a>
+          <a class="platform-link" href="https://www.rustore.ru/catalog/developer/1oekn4" target="_blank" rel="noreferrer"><img class="platform-icon" src="assets/platforms/rustore.png" alt="" width="36" height="36" /><span>RuStore</span></a>
+        </div>
+      </section>
+
       <footer><span>VSG // 2026</span><span class="ai-note" data-i18n="aiNote">*сгенерировано с помощью ИИ</span></footer>
     </main>
-    <script src="script.js?v=6"></script>
-    <script src="matrix.js?v=2"></script>
+    <script src="script.js?v=20261210-design"></script>
   </body>
 </html>
